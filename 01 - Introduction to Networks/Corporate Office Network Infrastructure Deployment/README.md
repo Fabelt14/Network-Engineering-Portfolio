@@ -79,7 +79,7 @@ To give Sterling Advisory Partners a simple, reliable network that is easy to ma
 
 ## Network Topology
 
-![Network Topology](diagrams/network-topology.png)
+![Network Topology](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/17%20-%20Sterling%20Advisory%20Network%20Design.jpg)
 
 The diagram above illustrates the physical and logical layout of the Sterling Advisory Partners LAN built in Cisco Packet Tracer:
 
@@ -125,13 +125,13 @@ This network uses a single flat subnet (`192.168.10.0/24`) with static IP addres
 ## Implementation Methodology
 
 ### Phase 1: Network Design
-I reviewed the requirements for Sterling Advisory Partners and mapped out a flat, single-subnet LAN (`192.168.10.0/24`) to connect all four departments[cite: 1, 2]. Each department was assigned its own switch and a sequential block of static IP addresses[cite: 1, 2].
+I reviewed the requirements for Sterling Advisory Partners and mapped out a flat, single-subnet LAN (`192.168.10.0/24`) to connect all four departments. Each department was assigned its own switch and a sequential block of static IP addresses.
 
 ### Phase 2: Device Deployment
-I placed four Cisco 2960-24TT switches and 12 employee workstations (8 PCs and 4 laptops) inside Cisco Packet Tracer[cite: 1, 2]. I connected each workstation to its departmental switch, linked the four switches together in a ring, and attached console cables for initial switch setup[cite: 1, 2].
+I placed four Cisco 2960-24TT switches and 12 employee workstations (8 PCs and 4 laptops) inside Cisco Packet Tracer. I connected each workstation to its departmental switch, linked the four switches together in a ring, and attached console cables for initial switch setup.
 
 ### Phase 3: Device Configuration
-I configured each switch via the CLI with a unique hostname, `VLAN 1` management IP, console and VTY passwords, an `enable secret` password, a warning banner, and `service password-encryption`[cite: 3]. All configurations were saved to NVRAM[cite: 3], and each workstation was assigned its static IPv4 address and subnet mask[cite: 1, 2].
+I configured each switch via the CLI with a unique hostname, `VLAN 1` management IP, console and VTY passwords, an `enable secret` password, a warning banner, and `service password-encryption`. All configurations were saved to NVRAM, and each workstation was assigned its static IPv4 address and subnet mask.
 
 ### Phase 4: Network Validation
 I ran ICMP `ping` tests between workstations across different departments and to switch management IPs to confirm full connectivity. I also verified link status lights and saved configuration evidence from the CLI.
@@ -140,33 +140,36 @@ I ran ICMP `ping` tests between workstations across different departments and to
 
 | Component | Configuration | Purpose |
 | :--- | :--- | :--- |
-| **Switches (`SW-ADMIN`, `SW-FIN`, `SW-HR`, `SW-CR`)**[cite: 1, 2] | Hostname[cite: 3] | Clearly identifies each departmental switch during management and troubleshooting. |
-| **Switches** | `line console 0` & `line vty 0 15` passwords[cite: 3] | Blocks unauthorized physical console and remote CLI access. |
-| **Switches** | `enable secret` password[cite: 3] | Protects Privileged EXEC mode and prevents unauthorized configuration changes. |
-| **Switches** | `service password-encryption`[cite: 3] | Hides plain-text console and VTY passwords in the running configuration. |
-| **Switches** | `banner motd`[cite: 3] | Displays a legal warning (*"Authorized Access Only!!!"*) before login[cite: 3]. |
-| **Switches** | `interface vlan 1` IP & `no shutdown`[cite: 3] | Assigns a dedicated IP strictly for device management and remote access (not user traffic)[cite: 3]. |
-| **Switches** | `copy running-config startup-config`[cite: 3] | Saves all settings to NVRAM so the switch reloads with them intact[cite: 3]. |
-| **Endpoints (12 Workstations)** | Static IPv4 address & `255.255.255.0` mask[cite: 1, 2] | Gives every computer a permanent, predictable address inside `192.168.10.0/24`[cite: 1, 2]. |
+| **Switches (`SW-ADMIN`, `SW-FIN`, `SW-HR`, `SW-CR`)** | Hostname | Clearly identifies each departmental switch during management and troubleshooting. |
+| **Switches** | `line console 0` & `line vty 0 15` passwords | Blocks unauthorized physical console and remote CLI access. |
+| **Switches** | `enable secret` password | Protects Privileged EXEC mode and prevents unauthorized configuration changes. |
+| **Switches** | `service password-encryption` | Hides plain-text console and VTY passwords in the running configuration. |
+| **Switches** | `banner motd` | Displays a legal warning (*"Authorized Access Only!!!"*) before login. |
+| **Switches** | `interface vlan 1` IP & `no shutdown` | Assigns a dedicated IP strictly for device management and remote access (not user traffic). |
+| **Switches** | `copy running-config startup-config` | Saves all settings to NVRAM so the switch reloads with them intact. |
+| **Endpoints (12 Workstations)** | Static IPv4 address & `255.255.255.0` mask | Gives every computer a permanent, predictable address inside `192.168.10.0/24`. |
 
 ### Configuration Files
-* [Administration Switch Configuration](configurations/sw-admin.txt)
-* [Finance Switch Configuration](configurations/sw-fin.txt)
-* [Human Resources Switch Configuration](configurations/sw-hr.txt)
-* [Client Relations Switch Configuration](configurations/sw-cr.txt)
+* [Administration Switch Configuration](Configurations/SW-ADMIN_running-config.txt)
+* [Finance Switch Configuration](configurations/SW-FIN_running-config.txt)
+* [Human Resources Switch Configuration](configurations/SW-HR_running-config.txt)
+* [Client Relations Switch Configuration](configurations/SW-CR_running-config.txt)
 
 ## Testing and Validation
 
-To prove all 12 workstations can communicate across the network, I ran ICMP `ping` tests across departments and toward switch management IPs.
+To prove all 12 workstations can communicate across the network and that switch management interfaces are reachable, I ran eight ICMP `ping` tests covering intra-department, cross-department, and management connectivity.
 
-| Test ID | Source | Destination | Purpose | Result |
-| :--- | :--- | :--- | :--- | :---: |
-| **TEST-01** | `ADMIN-01` (`192.168.10.2`)[cite: 1] | `FIN-04` (`192.168.10.9`)[cite: 1] | Verify cross-department traffic (Admin → Finance) | Pass / Pending |
-| **TEST-02** | `ADMIN-01` (`192.168.10.2`)[cite: 1] | `HR-02` (`192.168.10.12`)[cite: 1, 2] | Verify cross-department traffic (Admin → HR) | Pass / Pending |
-| **TEST-03** | `FIN-01` (`192.168.10.6`)[cite: 1] | `CR-03` (`192.168.10.16`)[cite: 1, 2] | Verify cross-department traffic (Finance → Client Relations) | Pass / Pending |
-| **TEST-04** | `HR-01` (`192.168.10.11`)[cite: 2] | `SW-ADMIN` (`192.168.10.1`)[cite: 1, 3] | Verify reachability to switch management IP | Pass / Pending |
+| Test ID | Category | Source | Destination | Purpose | Result | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| **TEST-01** | Intra-Department | `ADMIN-01` (`192.168.10.2`) | `ADMIN-03` (`192.168.10.4`) | Confirm devices inside Administration communicate through `SW-ADMIN` | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/09%20-%20Ping%20Test%20ADMIN-01%20to%20ADMIN-03%20(Intra-Dept).jpg) |
+| **TEST-02** | Intra-Department | `FIN-02` (`192.168.10.7`) | `FIN-04` (`192.168.10.9`) | Confirm devices inside Finance communicate through `SW-FIN` | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/10%20-%20Ping%20Test%20FIN-02%20to%20FIN-04%20(Intra-Dept).jpg) |
+| **TEST-03** | Intra-Department | `HR-02` (`192.168.10.12`) | `HR-01` (`192.168.10.11`) | Confirm devices inside HR communicate through `SW-HR` | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/11%20-%20Ping%20Test%20HR-02%20to%20HR-01%20(Intra-Dept).jpg) |
+| **TEST-04** | Intra-Department | `CR-03` (`192.168.10.16`) | `CR-01` (`192.168.10.14`) | Confirm devices inside Client Relations communicate through `SW-CR` | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/12%20-%20Ping%20Test%20CR-03%20to%20CR-01%20(Intra-Dept).jpg) |
+| **TEST-05** | Cross-Department | `ADMIN-01` (`192.168.10.2`) | `FIN-04` (`192.168.10.9`) | Verify cross-department traffic (Admin → Finance) | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/13%20-%20Ping%20Test%20ADMIN-01%20to%20FIN-04%20(Cross-Dept).jpg) |
+| **TEST-06** | Cross-Department | `ADMIN-03` (`192.168.10.4`) | `HR-02` (`192.168.10.12`) | Verify cross-department traffic (Admin → HR) | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/14%20-%20Ping%20Test%20ADMIN-03%20to%20HR-02%20(Cross-Dept).jpg) |
+| **TEST-07** | Cross-Department | `FIN-01` (`192.168.10.6`) | `CR-03` (`192.168.10.16`) | Verify cross-department traffic (Finance → Client Relations) | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/15%20-%20Ping%20Test%20FIN-01%20to%20CR-03%20(Cross-Dept).jpg) |
+| **TEST-08** | Switch Management | `HR-01` (`192.168.10.11`) | `SW-HR` (`192.168.10.10`) & `SW-ADMIN` (`192.168.10.1`) | Verify remote reachability to switch `VLAN 1` management IPs | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/16%20-%20Ping%20Test%20HR-01%20to%20SW-HR%20and%20SW-ADMIN%20(Mgmt).jpg) |
 
-*(Replace `Pass / Pending` once you run the tests, and add your screenshot links in `screenshots/` below this table.)*
 
 
 
