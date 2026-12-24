@@ -152,9 +152,9 @@ I ran ICMP `ping` tests between workstations across different departments and to
 ### Configuration Files
 
 * [Administration Switch Configuration](Configurations/SW-ADMIN_running-config.txt)
-* [Finance Switch Configuration](configurations/SW-FIN_running-config.txt)
-* [Human Resources Switch Configuration](configurations/SW-HR_running-config.txt)
-* [Client Relations Switch Configuration](configurations/SW-CR_running-config.txt)
+* [Finance Switch Configuration](Configurations/SW-FIN_running-config.txt)
+* [Human Resources Switch Configuration](Configurations/SW-HR_running-config.txt)
+* [Client Relations Switch Configuration](Configurations/SW-CR_running-config.txt)
 
 ## Testing and Validation
 
