@@ -138,18 +138,19 @@ I ran ICMP `ping` tests between workstations across different departments and to
 
 ## Configuration Summary
 
-| Component | Configuration | Purpose |
-| :--- | :--- | :--- |
-| **Switches (`SW-ADMIN`, `SW-FIN`, `SW-HR`, `SW-CR`)** | Hostname | Clearly identifies each departmental switch during management and troubleshooting. |
-| **Switches** | `line console 0` & `line vty 0 15` passwords | Blocks unauthorized physical console and remote CLI access. |
-| **Switches** | `enable secret` password | Protects Privileged EXEC mode and prevents unauthorized configuration changes. |
-| **Switches** | `service password-encryption` | Hides plain-text console and VTY passwords in the running configuration. |
-| **Switches** | `banner motd` | Displays a legal warning (*"Authorized Access Only!!!"*) before login. |
-| **Switches** | `interface vlan 1` IP & `no shutdown` | Assigns a dedicated IP strictly for device management and remote access (not user traffic). |
-| **Switches** | `copy running-config startup-config` | Saves all settings to NVRAM so the switch reloads with them intact. |
-| **Endpoints (12 Workstations)** | Static IPv4 address & `255.255.255.0` mask | Gives every computer a permanent, predictable address inside `192.168.10.0/24`. |
+| Component | Configuration | Purpose | Evidence |
+| :--- | :--- | :--- | :--- |
+| **`SW-ADMIN`** | Hostname, passwords, encryption, banner, `VLAN 1` (`192.168.10.1`), `copy run start` | Secures access, sets management IP, saves to NVRAM | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/01%20-%20Configured%20SW-ADMIN.jpg) |
+| **Admin Devices (`ADMIN-01`-`03`)** | Static IPv4 (`192.168.10.2`-`.4`) & `255.255.255.0` mask | Permanent addresses in `192.168.10.0/24` | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/02%20-%20Configured%20Admin%20Dept%20devices%20with%20IP%20addresses.jpg) |
+| **`SW-FIN`** | Hostname, passwords, encryption, banner, `VLAN 1` (`192.168.10.5`), `copy run start` | Secures access, sets management IP, saves to NVRAM | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/03%20-%20Configured%20SW-FIN.jpg) |
+| **Finance Devices (`FIN-01`-`04`)** | Static IPv4 (`192.168.10.6`-`.9`) & `255.255.255.0` mask | Permanent addresses in `192.168.10.0/24` | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/04%20-%20Configured%20Finance%20Dept%20with%20IP%20addresses.jpg) |
+| **`SW-HR`** | Hostname, passwords, encryption, banner, `VLAN 1` (`192.168.10.10`), `copy run start` | Secures access, sets management IP, saves to NVRAM | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/05%20-%20Configured%20SW-HR.jpg) |
+| **HR Devices (`HR-01`-`02`)** | Static IPv4 (`192.168.10.11`-`.12`) & `255.255.255.0` mask | Permanent addresses in `192.168.10.0/24` | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/06%20-%20Configured%20HR%20Dept%20with%20IP%20addresses.jpg) |
+| **`SW-CR`** | Hostname, passwords, encryption, banner, `VLAN 1` (`192.168.10.13`), `copy run start` | Secures access, sets management IP, saves to NVRAM | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/07%20-%20Configured%20SW-CR.jpg) |
+| **CR Devices (`CR-01`-`03`)** | Static IPv4 (`192.168.10.14`-`.16`) & `255.255.255.0` mask | Permanent addresses in `192.168.10.0/24` | [Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/08%20-%20Configured%20CR%20Dept%20with%20IP%20addresses.jpg) |
 
 ### Configuration Files
+
 * [Administration Switch Configuration](Configurations/SW-ADMIN_running-config.txt)
 * [Finance Switch Configuration](configurations/SW-FIN_running-config.txt)
 * [Human Resources Switch Configuration](configurations/SW-HR_running-config.txt)
@@ -170,11 +171,20 @@ To prove all 12 workstations can communicate across the network and that switch 
 | **TEST-07** | Cross-Department | `FIN-01` (`192.168.10.6`) | `CR-03` (`192.168.10.16`) | Verify cross-department traffic (Finance → Client Relations) | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/15%20-%20Ping%20Test%20FIN-01%20to%20CR-03%20(Cross-Dept).jpg) |
 | **TEST-08** | Switch Management | `HR-01` (`192.168.10.11`) | `SW-HR` (`192.168.10.10`) & `SW-ADMIN` (`192.168.10.1`) | Verify remote reachability to switch `VLAN 1` management IPs | ✅ Pass | [View Screenshot](https://github.com/Fabelt14/Network-Engineering-Portfolio/blob/main/01%20-%20Introduction%20to%20Networks/Corporate%20Office%20Network%20Infrastructure%20Deployment/Images/16%20-%20Ping%20Test%20HR-01%20to%20SW-HR%20and%20SW-ADMIN%20(Mgmt).jpg) |
 
+## Challenges and Troubleshooting
 
+### Orange (Blocked) Link Indicator Between `SW-ADMIN` and `SW-FIN`
 
+- **Issue:** After connecting all four Cisco 2960-24TT switches in a ring topology, one inter-switch link (`SW-ADMIN` to `SW-FIN`) showed an orange indicator instead of green.
 
+- **Diagnosis:** Because the four switches formed a closed loop, Spanning Tree Protocol (STP) which is enabled by default on Cisco 2960 switches automatically placed one redundant port into a blocking state to prevent broadcast storms and Layer 2 switching loops.
 
+- **Resolution:** No configuration changes were required. The link was left as-is under default STP operation, and the topology diagram was kept clean so the orange indicator clearly documents the active STP blocking port.
 
+- **Outcome:** All eight ICMP `ping` tests (intra-department, cross-department, and switch management) passed with `0% packet loss`, confirming full reachability across all 12 workstations and four switches despite the blocked redundant link.
 
+## Lessons Learned
 
-
+- **Default Spanning Tree Protocol (STP) protects ring topologies automatically:** Seeing an orange link indicator between `SW-ADMIN` and `SW-FIN` initially looked like a cabling fault, but it demonstrated how STP proactively blocks a redundant port to prevent Layer 2 switching loops while keeping all departments reachable.
+- **Sequential IP addressing simplifies both configuration and validation:** Grouping static IPs sequentially by department, starting with each switch's `VLAN 1` management IP followed by its workstations made it easy to spot typos, build the documentation table, and execute targeted ping tests without constant cross-referencing.
+- **Management reachability should be tested separately from user connectivity:** Validating that `HR-01` could ping both its local switch (`SW-HR`) and a remote switch (`SW-ADMIN`) proved that remote administration works over `VLAN 1` without needing physical console cables.
